@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SRIMAS - Sistem Informasi Produksi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+
+<section id="login">
+  <div class="hero"><h1>SRIMAS</h1><small>SISTEM INFORMASI PRODUKSI</small><p>Kelola produksi lebih mudah dan teratur.</p></div>
+  <form class="login-card" onsubmit="return false">
+    <h2>Selamat Datang</h2><p>Masuk untuk mengakses sistem produksi.</p>
+    <div class="field"><label>Username</label><input type="text" placeholder="Masukkan username"></div>
+    <div class="field"><label>Password</label><input type="password" placeholder="Masukkan password"></div>
+    <button class="btn" onclick="masuk()">Masuk ke Sistem</button>
+  </form>
+</section>
+
+<div id="app" class="hide">
+  <div class="topbar"><div><b>SRIMAS</b><small id="judul">Dashboard</small></div><button class="logout" onclick="keluar()">Log out</button></div>
+
+  <section id="dash" class="page">
+    <h1>Dashboard</h1><p class="sub">Ringkasan aktivitas produksi hari ini.</p>
+    <div class="stats">
+      <div class="stat">Produksi Hari Ini<b>1.250</b></div>
+      <div class="stat or">Bahan Baku<b>18 jenis</b></div>
+      <div class="stat">Stok Produk Jadi<b>3.480 pcs</b></div>
+      <div class="stat rd">Menunggu QC<b>3 batch</b></div>
+    </div>
+    <div class="card"><h3>Grafik Produksi Mingguan</h3>
+      <div class="chart"><i style="height:40%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:70%"></i><i style="height:90%"></i></div></div>
+    <div class="card"><h3>Aktivitas Terbaru</h3>
+      <div class="act">Batch PR-021 selesai</div><div class="act">Pemeriksaan kualitas</div><div class="act">Stok bahan baku diperbarui</div></div>
+  </section>
+
+  <!-- BAHAN -->
+  <section id="bahan" class="page hide">
+    <h1>Data Bahan Baku</h1><p class="sub">Daftar persediaan bahan baku.</p>
+    <button class="btn add">+ Tambah Bahan</button>
+    <input class="search" type="text" placeholder="Cari nama bahan baku...">
+    <div class="item">
+      <div class="row">Tepung tapioka <span class="tag">Tersedia</span></div>
+      <small>125 Kg • Min. 50 Kg</small>
+      <div class="acts"><button>Detail</button><button>Edit</button><button class="del">Hapus</button></div>
+    </div>
+    <div class="item">
+      <div class="row">Bawang putih <span class="tag warn">Perlu restok</span></div>
+      <small>12 Kg • Min. 15 Kg</small>
+      <div class="acts"><button>Detail</button><button>Edit</button><button class="del">Hapus</button></div>
+    </div>
+  </section>
+  <!-- /BAHAN -->
+
+  <section id="produksi" class="page hide">
+    <h1>Data Produksi</h1><p class="sub">Rencanakan dan catat hasil produksi.</p>
+    <div class="card"><h3>Form Produksi</h3>
+      <div class="field"><label>Tanggal Produksi</label><input type="date" value="2026-11-12"></div>
+      <div class="field"><label>Nama Produk</label><select><option>Pilih produk</option></select></div>
+      <div class="field"><label>Jumlah Produksi</label><input type="number" placeholder="Masukkan jumlah pcs"></div>
+      <div class="field"><label>Bahan Baku</label><select><option>Pilih bahan baku</option></select></div>
+      <button class="btn">Simpan Rencana</button></div>
+    <div class="card"><h3>Produksi Terakhir</h3><b style="font-size:.8rem">PR-021 • Kerupuk Putih</b>
+      <small style="display:block;font-size:.68rem;color:#6B7580;margin:.3rem 0">Target 500 pcs | Hasil 480 pcs</small><span class="tag">Status: Selesai</span>
+      <div class="acts" style="margin-top:.6rem"><button>Detail</button><button>Edit</button><button class="del">Hapus</button></div></div>
+  </section>
+
+  <section id="produk" class="page hide"></section>
+  <section id="jual" class="page hide"></section>
+
+  <section id="laporan" class="page hide">
+    <h1>Laporan Produksi</h1><p class="sub">Ringkasan hasil produksi dan kualitas.</p>
+    <div class="card"><small style="font-size:.65rem">Periode Laporan</small><div style="font-size:.8rem">November 2026</div></div>
+    <div class="stats">
+      <div class="stat">Total Produksi<b>18.450</b></div><div class="stat">Produk Lolos QC<b>17.980</b></div>
+      <div class="stat rd">Tidak Lolos QC<b>470</b></div>
+    </div>
+    <div class="card"><h3>Rekap Mingguan</h3><div class="chart"><i style="height:60%"></i><i style="height:75%"></i><i style="height:68%"></i><i style="height:90%"></i></div></div>
+  </section>
+
+  <nav class="nav">
+    <a data-p="dash" class="on">Home</a><a data-p="bahan">Bahan</a><a data-p="produksi">Produksi</a>
+    <a data-p="produk">Produk</a><a data-p="jual">Penjualan</a><a data-p="laporan">Laporan</a>
+  </nav>
+</div>
+</div>
+
+<script>
+var NAMA={dash:'Dashboard',bahan:'Data Bahan Baku',produksi:'Data Produksi',produk:'Data Produk',jual:'Data Penjualan',laporan:'Laporan Produksi'};
+function daftar(id,judul,sub,tombol,rows){
+  var h='<h1>'+judul+'</h1><p class="sub">'+sub+'</p><button class="btn add">'+tombol+'</button>';
+  rows.forEach(function(r){h+='<div class="item"><div class="row">'+r[0]+(r[2]?' <span class="tag">'+r[2]+'</span>':'')+'</div><small>'+r[1]+'</small><div class="acts"><button>Detail</button><button>Edit</button><button class="del">Hapus</button></div></div>'});
+  document.getElementById(id).innerHTML=h;
+}
+daftar('produk','Data Produk','Stok produk jadi yang tersedia.','+ Tambah Produk',[
+ ['Kerupuk Putih','Original • 1.200 pcs','Tersedia'],['Kerupuk Ikan','Ikan • 850 pcs','Tersedia'],['Kerupuk Bawang','Bawang • 700 pcs','Tersedia'],['Kerupuk Udang','Udang • 430 pcs','Tersedia'],['Kerupuk Pedas','Pedas • 300 pcs','Tersedia']]);
+daftar('jual','Data Penjualan','Riwayat transaksi penjualan produk.','+ Transaksi Baru',[
+ ['TRX-1101','Toko Berkah • Rp 750.000'],['TRX-1102','Toko Maju • Rp 420.000'],['TRX-1103','Agen Jaya • Rp 680.000'],['TRX-1104','Toko Sumber • Rp 550.000']]);
+function masuk(){login.classList.add('hide');app.classList.remove('hide');tampil('dash')}
+function keluar(){app.classList.add('hide');login.classList.remove('hide')}
+function tampil(p){Object.keys(NAMA).forEach(function(x){document.getElementById(x).classList.toggle('hide',x!==p)});
+  document.querySelectorAll('.nav a').forEach(function(a){a.classList.toggle('on',a.dataset.p===p)});judul.textContent=NAMA[p];window.scrollTo(0,0)}
+document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){tampil(a.dataset.p)})});
+</script>
+</body>
+</html>
